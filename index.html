@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic Music Player UI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #121533;
+            padding: 10px;
+            overflow: hidden;
+        }
+
+        /* Music Card with Techy Design */
+        .music-card {
+            background: #1e1e1e;
+            width: 350px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(3, 131, 103, 0.5);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .music-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(3, 76, 124, 0.7);
+        }
+
+        /* Album Art with Glowing Border */
+        .album-art-wrapper {
+            width: 240px;
+            height: 240px;
+            margin: 0 auto 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(23, 70, 124, 0.5);
+            position: relative;
+        }
+
+        .album-art-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .album-art-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Glowing border around album art */
+        .album-art-wrapper:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            box-shadow: 0 0 10px 5px rgba(0, 255, 255, 0.7);
+            z-index: -1;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 15px 5px rgba(0, 255, 255, 0.7);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 25px 10px rgba(0, 255, 255, 0.9);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 15px 5px rgba(6, 78, 42, 0.7);
+            }
+        }
+
+        /* Song Details */
+        .song-details h2 {
+            font-size: 1.7rem;
+            color: #dee8ee;
+            font-weight: 600;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .song-details p {
+            font-size: 1.1rem;
+            color: #dbdde7;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        /* Progress Bar with Glowing Effect */
+        .progress-area {
+            height: 6px;
+            width: 100%;
+            background: #301d72;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 70%; /* Dynamic width */
+            background: #0a6670;
+            border-radius: 5px;
+        }
+
+        /* Control Buttons - Neon Effect */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #00e5ff;
+        }
+
+        .controls i {
+            cursor: pointer;
+            font-size: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .controls i:hover {
+            transform: scale(1.1);
+            color: #00b8d4;
+        }
+
+        /* Play Button - Circular Neon */
+        .play-pause {
+            width: 80px;
+            height: 80px;
+            background: #00e5ff;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .play-pause:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 30px rgba(236, 233, 233, 0.6);
+        }
+
+        .play-pause i {
+            font-size: 2rem;
+        }
+
+        /* Adding subtle animations */
+        .music-card, .album-art-wrapper, .controls {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="music-card">
+        <div class="album-art-wrapper">
+            <img src="OIP (1).jpg" alt="karthik">
+        </div>
+
+        <div class="song-details">
+            <h2>Mountain Dew Song</h2>
+            <p>karthik</p>
+        </div>
+
+        <div class="progress-area">
+            <div class="progress-fill"></div>
+        </div>
+
+        <div class="controls">
+            <i class="fas fa-backward"></i>
+            <div class="play-pause">
+                <i class="fas fa-play"></i>
+            </div>
+            <i class="fas fa-forward"></i>
+        </div>
+    </div>
+
+</body>
+</html>
